@@ -166,4 +166,33 @@ class FediverseBackendTest {
         assertNotNull(caught)
         assertEquals(401, caught?.statusCode)
     }
+
+    @Test
+    fun createStatusSendsIdempotencyKeyAndUploadMediaPolls202() = runTest {
+        server.enqueue(MockResponse().setResponseCode(202).setBody("""{"id":"m1","type":"image","url":null}"""))
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""{"id":"m1","type":"image","url":"https://cdn.example/m1.jpg"}"""))
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""{"id":"st1","content":"Hello"}"""))
+
+        val ctx = AccountContext("example.social", "1", "tok", "cid", "csec", "me@example.social", "Me")
+        val api = backend()
+        val media = api.uploadMedia(ctx, byteArrayOf(1, 2, 3), "image/jpeg", "pic.jpg", "Alt text")
+        assertEquals("https://cdn.example/m1.jpg", media.url)
+
+        val st = api.createStatus(
+            ctx,
+            CreateStatusRequest(
+                status = "Hello",
+                idempotencyKey = "idem-123",
+                mediaIds = listOf(media.id),
+            ),
+        )
+        assertEquals("st1", st.id)
+
+        val r1 = server.takeRequest()
+        val r2 = server.takeRequest()
+        val r3 = server.takeRequest()
+        assertEquals("/api/v2/media", r1.path)
+        assertEquals("/api/v1/media/m1", r2.path)
+        assertEquals("idem-123", r3.getHeader("Idempotency-Key"))
+    }
 }

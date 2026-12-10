@@ -41,4 +41,18 @@
     <string name="action_mute">Silenciar</string>
     <string name="action_block">Bloquear</string>
     <string name="action_block_domain">Bloquear %1$s</string>
+    <string name="compose_title">Nova postagem</string>
+    <string name="compose_post">Publicar</string>
+    <string name="compose_post_thread">Publicar sequência</string>
+    <string name="compose_retry">Retomar / Tentar novamente</string>
+    <string name="compose_placeholder">O que você está pensando?</string>
+    <string name="compose_cw_toggle">Aviso de conteúdo</string>
+    <string name="compose_cw_hint">Texto do aviso de conteúdo</string>
+    <string name="compose_visibility">Visibilidade</string>
+    <string name="compose_numbering">Numerar partes (i/n)</string>
+    <string name="compose_unlisted_followups">Partes seguintes não listadas</string>
+    <string name="compose_sensitive">Marcar mídia como sensível</string>
+    <string name="compose_add_media">Adicionar foto/vídeo</string>
+    <string name="compose_alt_text">Texto alternativo da mídia %1$d</string>
+    <string name="compose_preview_title">Prévia da sequência (editável)</string>
 </resources>

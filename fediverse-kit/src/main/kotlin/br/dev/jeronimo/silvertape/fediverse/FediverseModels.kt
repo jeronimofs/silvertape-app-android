@@ -230,6 +230,29 @@ data class SearchResults(
 )
 
 @Serializable
+data class UploadedMedia(
+    val id: String,
+    val type: String = "unknown",
+    val url: String? = null,
+    @SerialName("preview_url") val previewUrl: String? = null,
+    val description: String? = null,
+)
+
+data class CreateStatusRequest(
+    val status: String,
+    val idempotencyKey: String,
+    val inReplyToId: String? = null,
+    val mediaIds: List<String> = emptyList(),
+    val pollOptions: List<String> = emptyList(),
+    val pollExpiresInSeconds: Int = 86_400,
+    val sensitive: Boolean = false,
+    val spoilerText: String? = null,
+    val visibility: String = "public",
+    val language: String? = null,
+    val scheduledAt: String? = null,
+)
+
+@Serializable
 data class WebFingerResponse(
     val subject: String = "",
     val links: List<WebFingerLink> = emptyList(),

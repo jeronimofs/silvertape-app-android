@@ -6,12 +6,16 @@
 package br.dev.jeronimo.silvertape.fediverse
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import okhttp3.FormBody
 import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.MultipartBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 
 class MastodonApiBackend(
@@ -319,6 +323,112 @@ class MastodonApiBackend(
             .build()
             .toString()
         return getJson(normalized, url, context.accessToken)
+    }
+
+    override suspend fun createStatus(context: AccountContext, request: CreateStatusRequest): Status {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        val form = FormBody.Builder()
+            .add("status", request.status)
+            .add("visibility", request.visibility)
+            .apply {
+                if (request.sensitive) add("sensitive", "true")
+                if (!request.spoilerText.isNullOrBlank()) add("spoiler_text", request.spoilerText)
+                if (!request.inReplyToId.isNullOrBlank()) add("in_reply_to_id", request.inReplyToId)
+                if (!request.language.isNullOrBlank()) add("language", request.language)
+                if (!request.scheduledAt.isNullOrBlank()) add("scheduled_at", request.scheduledAt)
+                request.mediaIds.forEach { add("media_ids[]", it) }
+                if (request.pollOptions.size >= 2) {
+                    request.pollOptions.forEach { add("poll[options][]", it) }
+                    add("poll[expires_in]", request.pollExpiresInSeconds.toString())
+                }
+            }
+            .build()
+
+        return executeWithRateLimit(normalized) {
+            Request.Builder()
+                .url("${baseUrlForHost(normalized)}/api/v1/statuses")
+                .header("Authorization", "Bearer ${context.accessToken}")
+                .header("Idempotency-Key", request.idempotencyKey)
+                .post(form)
+                .build()
+        }.use { response ->
+            if (!response.isSuccessful) throw toApiException(response)
+            json.decodeFromString<Status>(response.body?.string().orEmpty())
+        }
+    }
+
+    override suspend fun editStatus(context: AccountContext, statusId: String, status: String, spoilerText: String?): Status {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        val form = FormBody.Builder()
+            .add("status", status)
+            .apply { if (!spoilerText.isNullOrBlank()) add("spoiler_text", spoilerText) }
+            .build()
+        return executeWithRateLimit(normalized) {
+            Request.Builder()
+                .url("${baseUrlForHost(normalized)}/api/v1/statuses/$statusId")
+                .header("Authorization", "Bearer ${context.accessToken}")
+                .put(form)
+                .build()
+        }.use { response ->
+            if (!response.isSuccessful) throw toApiException(response)
+            json.decodeFromString<Status>(response.body?.string().orEmpty())
+        }
+    }
+
+    override suspend fun deleteStatus(context: AccountContext, statusId: String) {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        executeWithRateLimit(normalized) {
+            Request.Builder()
+                .url("${baseUrlForHost(normalized)}/api/v1/statuses/$statusId")
+                .header("Authorization", "Bearer ${context.accessToken}")
+                .delete()
+                .build()
+        }.use { response ->
+            if (!response.isSuccessful) throw toApiException(response)
+        }
+    }
+
+    override suspend fun uploadMedia(
+        context: AccountContext,
+        bytes: ByteArray,
+        mimeType: String,
+        fileName: String,
+        description: String?,
+    ): UploadedMedia {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        val body = MultipartBody.Builder()
+            .setType(MultipartBody.FORM)
+            .addFormDataPart("file", fileName, bytes.toRequestBody(mimeType.toMediaType()))
+            .apply {
+                if (!description.isNullOrBlank()) addFormDataPart("description", description)
+            }
+            .build()
+
+        val initial = executeWithRateLimit(normalized) {
+            Request.Builder()
+                .url("${baseUrlForHost(normalized)}/api/v2/media")
+                .header("Authorization", "Bearer ${context.accessToken}")
+                .post(body)
+                .build()
+        }.use { response ->
+            if (!response.isSuccessful) throw toApiException(response)
+            response.code to json.decodeFromString<UploadedMedia>(response.body?.string().orEmpty())
+        }
+
+        var media = initial.second
+        if (initial.first == 202 || media.url == null) {
+            repeat(15) {
+                delay(1_000L)
+                val polled = getJson<UploadedMedia>(
+                    normalized,
+                    "${baseUrlForHost(normalized)}/api/v1/media/${media.id}",
+                    context.accessToken,
+                )
+                media = polled
+                if (polled.url != null) return media
+            }
+        }
+        return media
     }
 
     private suspend inline fun <reified T> postAuthedJson(

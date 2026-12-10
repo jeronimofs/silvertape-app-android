@@ -55,6 +55,24 @@ data class ManualExclusionEntity(
     val followedAccountId: String,
 )
 
+@Entity(
+    tableName = "thread_draft_parts",
+    primaryKeys = ["draftId", "partIndex"],
+)
+data class ThreadDraftPartEntity(
+    val draftId: String,
+    val partIndex: Int,
+    val serverHost: String,
+    val accountId: String,
+    val text: String,
+    val idempotencyKey: String,
+    val visibility: String,
+    val spoilerText: String,
+    val language: String,
+    val mediaIdsJoined: String,
+    val postedStatusId: String? = null,
+)
+
 @Dao
 interface DigestDao {
     @Query(
@@ -89,11 +107,27 @@ interface DigestDao {
         "DELETE FROM manual_exclusions WHERE serverHost = :host AND accountId = :accountId AND followedAccountId = :followedId",
     )
     suspend fun removeManualExclusion(host: String, accountId: String, followedId: String)
+
+    @Query(
+        "SELECT * FROM thread_draft_parts WHERE serverHost = :host AND accountId = :accountId ORDER BY draftId, partIndex",
+    )
+    suspend fun getPendingThreadParts(host: String, accountId: String): List<ThreadDraftPartEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertThreadPart(part: ThreadDraftPartEntity)
+
+    @Query("DELETE FROM thread_draft_parts WHERE draftId = :draftId")
+    suspend fun deleteThreadDraft(draftId: String)
 }
 
 @Database(
-    entities = [DigestItemEntity::class, AccountMarkerEntity::class, ManualExclusionEntity::class],
-    version = 1,
+    entities = [
+        DigestItemEntity::class,
+        AccountMarkerEntity::class,
+        ManualExclusionEntity::class,
+        ThreadDraftPartEntity::class,
+    ],
+    version = 2,
     exportSchema = false,
 )
 abstract class SilverTapeDatabase : RoomDatabase() {
@@ -109,7 +143,10 @@ abstract class SilverTapeDatabase : RoomDatabase() {
                     context.applicationContext,
                     SilverTapeDatabase::class.java,
                     "silvertape.db",
-                ).build().also { instance = it }
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
+                    .also { instance = it }
             }
     }
 }

@@ -105,5 +105,16 @@ interface FediverseBackend {
     suspend fun fetchNotifications(context: AccountContext, pageUrl: String? = null): PagedResult<NotificationItem>
     suspend fun search(context: AccountContext, query: String, resolve: Boolean = true): SearchResults
 
+    suspend fun createStatus(context: AccountContext, request: CreateStatusRequest): Status
+    suspend fun editStatus(context: AccountContext, statusId: String, status: String, spoilerText: String? = null): Status
+    suspend fun deleteStatus(context: AccountContext, statusId: String)
+    suspend fun uploadMedia(
+        context: AccountContext,
+        bytes: ByteArray,
+        mimeType: String,
+        fileName: String,
+        description: String? = null,
+    ): UploadedMedia
+
     suspend fun resolveWebFinger(handle: String): WebFingerResponse
 }

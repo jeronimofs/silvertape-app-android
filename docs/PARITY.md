@@ -13,7 +13,7 @@ Development order: **Android first → iOS** (§0.1 #7).
 | Self-hosted LLM + ModelStore | §6.3, §6.4 | Fase 4 (Done) | Fase 4 (Done) | Benchmarks on physical Moto G56 / Galaxy S25 Plus / iPhone 15 pending |
 | System LLM Engine (Gemini Nano / Foundation Models) | §6.2 | Fase 5 (Done) | Fase 5 (Done) | Android ML Kit GenAI artifact gated on §3.2 audit |
 | Thread View, Interactions, Notifications, Search, Profiles | §5.1 | Fase 6 (Done) | Fase 6 (Done) | — |
-| Compose, Media, Long-Thread Posting | §5.1, §10 | Pending Fase 7 | Pending Fase 7 | — |
+| Compose, Media, Long-Thread Posting | §5.1, §10 | Fase 7 (Done) | Fase 7 (Done) | — |
 | Settings, i18n (en, pt-BR), A11y, Store Readiness | §13, §14 | Pending Fase 8 | Pending Fase 8 | — |
 
 ## Recorded Platform Exceptions

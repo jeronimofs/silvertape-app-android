@@ -20,6 +20,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
@@ -31,6 +32,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -72,6 +74,7 @@ import br.dev.jeronimo.silvertape.summarization.DigestPipelineConfig
 import br.dev.jeronimo.silvertape.summarization.DigestProgress
 import br.dev.jeronimo.silvertape.summarization.EvaluatedAccount
 import br.dev.jeronimo.silvertape.summarization.MockSummarizationEngine
+import br.dev.jeronimo.silvertape.ui.ComposeScreen
 import br.dev.jeronimo.silvertape.ui.DigestScreen
 import br.dev.jeronimo.silvertape.ui.FollowingScreen
 import br.dev.jeronimo.silvertape.ui.NotificationsScreen
@@ -119,6 +122,7 @@ class MainActivity : ComponentActivity() {
                 var instanceInput by remember { mutableStateOf("") }
                 var openThreadStatusId by remember { mutableStateOf<String?>(null) }
                 var openProfileAccount by remember { mutableStateOf<Account?>(null) }
+                var showCompose by remember { mutableStateOf(false) }
 
                 var isRunningDigest by remember { mutableStateOf(false) }
                 var digestProgress by remember { mutableStateOf<DigestProgress?>(null) }
@@ -221,7 +225,15 @@ class MainActivity : ComponentActivity() {
                 val currentAccount = activeAccount
                 val prof = openProfileAccount
                 val threadId = openThreadStatusId
-                if (currentAccount != null && prof != null) {
+                if (currentAccount != null && showCompose) {
+                    ComposeScreen(
+                        context = currentAccount,
+                        backend = backend,
+                        dao = database.digestDao(),
+                        onDone = { showCompose = false },
+                        onBack = { showCompose = false },
+                    )
+                } else if (currentAccount != null && prof != null) {
                     ProfileScreen(
                         context = currentAccount,
                         backend = backend,
@@ -239,6 +251,13 @@ class MainActivity : ComponentActivity() {
                 } else {
                 Scaffold(
                     snackbarHost = { SnackbarHost(snackbarHostState) },
+                    floatingActionButton = {
+                        if (currentAccount != null && !currentAccount.needsRelogin) {
+                            FloatingActionButton(onClick = { showCompose = true }) {
+                                Icon(Icons.Outlined.Edit, contentDescription = stringResource(R.string.compose_title))
+                            }
+                        }
+                    },
                     topBar = {
                         TopAppBar(
                             title = {

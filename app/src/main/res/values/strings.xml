@@ -41,4 +41,18 @@
     <string name="action_mute">Mute</string>
     <string name="action_block">Block</string>
     <string name="action_block_domain">Block %1$s</string>
+    <string name="compose_title">New post</string>
+    <string name="compose_post">Post</string>
+    <string name="compose_post_thread">Post thread</string>
+    <string name="compose_retry">Resume / Retry</string>
+    <string name="compose_placeholder">What\'s on your mind?</string>
+    <string name="compose_cw_toggle">Content warning</string>
+    <string name="compose_cw_hint">Content warning text</string>
+    <string name="compose_visibility">Visibility</string>
+    <string name="compose_numbering">Number thread parts (i/n)</string>
+    <string name="compose_unlisted_followups">Make follow-ups unlisted</string>
+    <string name="compose_sensitive">Mark media sensitive</string>
+    <string name="compose_add_media">Add photo/video</string>
+    <string name="compose_alt_text">Alt text for attachment %1$d</string>
+    <string name="compose_preview_title">Thread preview (editable)</string>
 </resources>
