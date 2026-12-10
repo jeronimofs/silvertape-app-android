@@ -29,6 +29,7 @@ SilverTape exists as two native apps: **iOS** (`jeronimofs/silvertape-app-ios`) 
 4. **Allowed differences are only those the platform forces**: stock UI toolkit idioms (SwiftUI vs Jetpack Compose + Material 3), the OS-provided LLM engine (Apple Foundation Models vs Gemini Nano), the self-hosted runtime (MLX vs llama.cpp) and its model file format, secure-storage APIs, store compliance (App Store vs Google Play), and minimum OS/hardware floors. Output *text* differing between engines is not a parity violation.
 5. **Every difference or exception** MUST be recorded in `docs/PARITY.md` (table: feature | iOS | Android | reason | owner decision date). No silent divergence.
 6. All acceptance criteria in §14 apply to both apps, with device names adapted.
+7. **Android-first workflow.** Every feature MUST be developed and tested on **Android first**, and **then** implemented and tested on **iOS** (still keeping both at parity before release per item 2).
 
 ---
 
