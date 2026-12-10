@@ -24,6 +24,15 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    if (rootProject.file("third_party/llama.cpp/CMakeLists.txt").exists()) {
+        externalNativeBuild {
+            cmake {
+                path = file("src/main/cpp/CMakeLists.txt")
+                version = "3.22.1"
+            }
+        }
+    }
 }
 
 dependencies {

@@ -237,6 +237,7 @@ class DigestPipeline(
 
         // Steps 7-8: summarize each cluster and emit completed items
         val produced = mutableListOf<ProducedDigestItem>()
+        val summarizer = MapReduceSummarizer(engine)
         engine.prepare()
         try {
             for ((idx, cluster) in clusters.withIndex()) {
@@ -256,7 +257,7 @@ class DigestPipeline(
                         )
                     },
                 )
-                val summary = engine.summarize(request)
+                val summary = summarizer.summarizeCluster(request)
                 val maxByAuthor = mutableMapOf<String, String>()
                 for (post in cluster.posts) {
                     val existing = maxByAuthor[post.authorId]

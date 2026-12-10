@@ -10,7 +10,7 @@ Development order: **Android first → iOS** (§0.1 #7).
 | OAuth 2.0 + PKCE + Multi-account | §2, §11 | Fase 1 (Done) | Fase 1 (Done) | — |
 | ContentKit (HTML, OptOut, Clustering, ThreadSplitter) | §7, §10 | Fase 2 (Done) | Fase 2 (Done) | — |
 | Following Red List & Digest Pipeline (Mock) | §7 | Fase 3 (Done) | Fase 3 (Done) | — |
-| Self-hosted LLM + ModelStore | §6.3, §6.4 | Pending Fase 4 | Pending Fase 4 | — |
+| Self-hosted LLM + ModelStore | §6.3, §6.4 | Fase 4 (Done) | Fase 4 (Done) | Benchmarks on physical Moto G56 / Galaxy S25 Plus / iPhone 15 pending |
 | System LLM Engine (Gemini Nano / Foundation Models) | §6.2 | Pending Fase 5 | Pending Fase 5 | — |
 | Thread View, Interactions, Notifications, Search, Profiles | §5.1 | Pending Fase 6 | Pending Fase 6 | — |
 | Compose, Media, Long-Thread Posting | §5.1, §10 | Pending Fase 7 | Pending Fase 7 | — |
