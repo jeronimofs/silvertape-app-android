@@ -3,6 +3,8 @@
     <string name="app_name">SilverTape</string>
     <string name="digest_title">Digest</string>
     <string name="following_title">Following</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="search_title">Search</string>
     <string name="ai_disclosure">Summaries are generated on your device by an AI and may contain mistakes. Tap an item to read the original posts.</string>
     <string name="accounts_switch">Switch account</string>
     <string name="accounts_add">Add account</string>
@@ -22,4 +24,21 @@
     <string name="following_not_summarized">Not summarized</string>
     <string name="following_matched_excerpt">Matched: \"%1$s\"</string>
     <string name="following_manual_exclude">Exclude from digest</string>
+    <string name="thread_title">Thread</string>
+    <string name="thread_unavailable">This post is no longer available.</string>
+    <string name="nav_back">Back</string>
+    <string name="action_favourite">Favourite</string>
+    <string name="action_boost">Boost</string>
+    <string name="action_bookmark">Bookmark</string>
+    <string name="action_report">Report</string>
+    <string name="report_reason_hint">Reason for report</string>
+    <string name="notifications_empty">No notifications yet.</string>
+    <string name="search_hint">Search accounts, hashtags, or URLs</string>
+    <string name="search_accounts">Accounts</string>
+    <string name="search_posts">Posts</string>
+    <string name="search_hashtags">Hashtags</string>
+    <string name="action_follow">Follow</string>
+    <string name="action_mute">Mute</string>
+    <string name="action_block">Block</string>
+    <string name="action_block_domain">Block %1$s</string>
 </resources>

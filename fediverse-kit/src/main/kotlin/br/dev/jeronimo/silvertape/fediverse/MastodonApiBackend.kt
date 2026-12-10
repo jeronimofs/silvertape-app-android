@@ -231,6 +231,131 @@ class MastodonApiBackend(
         return fetchPaged(normalized, targetUrl, context.accessToken)
     }
 
+    override suspend fun fetchStatus(context: AccountContext, statusId: String): Status {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        return getJson(normalized, "${baseUrlForHost(normalized)}/api/v1/statuses/$statusId", context.accessToken)
+    }
+
+    override suspend fun fetchStatusContext(context: AccountContext, statusId: String): StatusContext {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        return getJson(normalized, "${baseUrlForHost(normalized)}/api/v1/statuses/$statusId/context", context.accessToken)
+    }
+
+    override suspend fun favouriteStatus(context: AccountContext, statusId: String, active: Boolean): Status {
+        val action = if (active) "favourite" else "unfavourite"
+        return postAuthedJson(context, "/api/v1/statuses/$statusId/$action", FormBody.Builder().build())
+    }
+
+    override suspend fun reblogStatus(context: AccountContext, statusId: String, active: Boolean, visibility: String): Status {
+        val action = if (active) "reblog" else "unreblog"
+        val form = FormBody.Builder().apply {
+            if (active) add("visibility", visibility)
+        }.build()
+        return postAuthedJson(context, "/api/v1/statuses/$statusId/$action", form)
+    }
+
+    override suspend fun bookmarkStatus(context: AccountContext, statusId: String, active: Boolean): Status {
+        val action = if (active) "bookmark" else "unbookmark"
+        return postAuthedJson(context, "/api/v1/statuses/$statusId/$action", FormBody.Builder().build())
+    }
+
+    override suspend fun fetchAccount(context: AccountContext, accountId: String): Account {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        return getJson(normalized, "${baseUrlForHost(normalized)}/api/v1/accounts/$accountId", context.accessToken)
+    }
+
+    override suspend fun followAccount(context: AccountContext, accountId: String, follow: Boolean) {
+        val action = if (follow) "follow" else "unfollow"
+        postAuthedEmpty(context, "/api/v1/accounts/$accountId/$action", FormBody.Builder().build())
+    }
+
+    override suspend fun muteAccount(context: AccountContext, accountId: String, mute: Boolean) {
+        val action = if (mute) "mute" else "unmute"
+        postAuthedEmpty(context, "/api/v1/accounts/$accountId/$action", FormBody.Builder().build())
+    }
+
+    override suspend fun blockAccount(context: AccountContext, accountId: String, block: Boolean) {
+        val action = if (block) "block" else "unblock"
+        postAuthedEmpty(context, "/api/v1/accounts/$accountId/$action", FormBody.Builder().build())
+    }
+
+    override suspend fun blockDomain(context: AccountContext, domain: String, block: Boolean) {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        val url = "${baseUrlForHost(normalized)}/api/v1/domain_blocks"
+        val form = FormBody.Builder().add("domain", domain).build()
+        executeWithRateLimit(normalized) {
+            Request.Builder()
+                .url(url)
+                .header("Authorization", "Bearer ${context.accessToken}")
+                .apply { if (block) post(form) else delete(form) }
+                .build()
+        }.use { response ->
+            if (!response.isSuccessful) throw toApiException(response)
+        }
+    }
+
+    override suspend fun reportAccount(context: AccountContext, accountId: String, statusIds: List<String>, comment: String) {
+        val form = FormBody.Builder()
+            .add("account_id", accountId)
+            .add("comment", comment)
+            .apply {
+                statusIds.forEach { add("status_ids[]", it) }
+            }
+            .build()
+        postAuthedEmpty(context, "/api/v1/reports", form)
+    }
+
+    override suspend fun fetchNotifications(context: AccountContext, pageUrl: String?): PagedResult<NotificationItem> {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        val targetUrl = pageUrl ?: "${baseUrlForHost(normalized)}/api/v1/notifications?limit=40"
+        return fetchPaged(normalized, targetUrl, context.accessToken)
+    }
+
+    override suspend fun search(context: AccountContext, query: String, resolve: Boolean): SearchResults {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        val url = "${baseUrlForHost(normalized)}/api/v2/search".toHttpUrl().newBuilder()
+            .addQueryParameter("q", query)
+            .addQueryParameter("resolve", resolve.toString())
+            .build()
+            .toString()
+        return getJson(normalized, url, context.accessToken)
+    }
+
+    private suspend inline fun <reified T> postAuthedJson(
+        context: AccountContext,
+        path: String,
+        form: FormBody,
+    ): T {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        return executeWithRateLimit(normalized) {
+            Request.Builder()
+                .url("${baseUrlForHost(normalized)}$path")
+                .header("Authorization", "Bearer ${context.accessToken}")
+                .post(form)
+                .build()
+        }.use { response ->
+            if (!response.isSuccessful) throw toApiException(response)
+            json.decodeFromString<T>(response.body?.string().orEmpty())
+        }
+    }
+
+    private suspend fun postAuthedEmpty(
+        context: AccountContext,
+        path: String,
+        form: FormBody,
+    ) {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        executeWithRateLimit(normalized) {
+            Request.Builder()
+                .url("${baseUrlForHost(normalized)}$path")
+                .header("Authorization", "Bearer ${context.accessToken}")
+                .post(form)
+                .build()
+        }.use { response ->
+            if (!response.isSuccessful) throw toApiException(response)
+        }
+    }
+
     private suspend inline fun <reified T> fetchPaged(
         host: String,
         url: String,

@@ -89,5 +89,21 @@ interface FediverseBackend {
         pageUrl: String? = null,
     ): PagedResult<Status>
 
+    suspend fun fetchStatus(context: AccountContext, statusId: String): Status
+    suspend fun fetchStatusContext(context: AccountContext, statusId: String): StatusContext
+    suspend fun favouriteStatus(context: AccountContext, statusId: String, active: Boolean): Status
+    suspend fun reblogStatus(context: AccountContext, statusId: String, active: Boolean, visibility: String = "public"): Status
+    suspend fun bookmarkStatus(context: AccountContext, statusId: String, active: Boolean): Status
+
+    suspend fun fetchAccount(context: AccountContext, accountId: String): Account
+    suspend fun followAccount(context: AccountContext, accountId: String, follow: Boolean)
+    suspend fun muteAccount(context: AccountContext, accountId: String, mute: Boolean)
+    suspend fun blockAccount(context: AccountContext, accountId: String, block: Boolean)
+    suspend fun blockDomain(context: AccountContext, domain: String, block: Boolean)
+    suspend fun reportAccount(context: AccountContext, accountId: String, statusIds: List<String>, comment: String)
+
+    suspend fun fetchNotifications(context: AccountContext, pageUrl: String? = null): PagedResult<NotificationItem>
+    suspend fun search(context: AccountContext, query: String, resolve: Boolean = true): SearchResults
+
     suspend fun resolveWebFinger(handle: String): WebFingerResponse
 }

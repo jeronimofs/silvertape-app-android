@@ -21,8 +21,10 @@ import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -62,6 +64,7 @@ import br.dev.jeronimo.silvertape.data.BackendDigestDataSource
 import br.dev.jeronimo.silvertape.data.DigestItemEntity
 import br.dev.jeronimo.silvertape.data.ManualExclusionEntity
 import br.dev.jeronimo.silvertape.data.SilverTapeDatabase
+import br.dev.jeronimo.silvertape.fediverse.Account
 import br.dev.jeronimo.silvertape.fediverse.FediverseApiException
 import br.dev.jeronimo.silvertape.fediverse.MastodonApiBackend
 import br.dev.jeronimo.silvertape.summarization.DigestPipeline
@@ -71,6 +74,10 @@ import br.dev.jeronimo.silvertape.summarization.EvaluatedAccount
 import br.dev.jeronimo.silvertape.summarization.MockSummarizationEngine
 import br.dev.jeronimo.silvertape.ui.DigestScreen
 import br.dev.jeronimo.silvertape.ui.FollowingScreen
+import br.dev.jeronimo.silvertape.ui.NotificationsScreen
+import br.dev.jeronimo.silvertape.ui.ProfileScreen
+import br.dev.jeronimo.silvertape.ui.SearchScreen
+import br.dev.jeronimo.silvertape.ui.ThreadScreen
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
@@ -110,6 +117,8 @@ class MainActivity : ComponentActivity() {
                 var showAccountMenu by remember { mutableStateOf(false) }
                 var showAddDialog by remember { mutableStateOf(false) }
                 var instanceInput by remember { mutableStateOf("") }
+                var openThreadStatusId by remember { mutableStateOf<String?>(null) }
+                var openProfileAccount by remember { mutableStateOf<Account?>(null) }
 
                 var isRunningDigest by remember { mutableStateOf(false) }
                 var digestProgress by remember { mutableStateOf<DigestProgress?>(null) }
@@ -209,15 +218,35 @@ class MainActivity : ComponentActivity() {
                     }
                 }
 
+                val currentAccount = activeAccount
+                val prof = openProfileAccount
+                val threadId = openThreadStatusId
+                if (currentAccount != null && prof != null) {
+                    ProfileScreen(
+                        context = currentAccount,
+                        backend = backend,
+                        account = prof,
+                        onBack = { openProfileAccount = null },
+                    )
+                } else if (currentAccount != null && threadId != null) {
+                    ThreadScreen(
+                        context = currentAccount,
+                        backend = backend,
+                        statusId = threadId,
+                        onBack = { openThreadStatusId = null },
+                        onOpenProfile = { openProfileAccount = it },
+                    )
+                } else {
                 Scaffold(
                     snackbarHost = { SnackbarHost(snackbarHostState) },
                     topBar = {
                         TopAppBar(
                             title = {
-                                val title = if (selectedTab == 0) {
-                                    stringResource(R.string.digest_title)
-                                } else {
-                                    stringResource(R.string.following_title)
+                                val title = when (selectedTab) {
+                                    0 -> stringResource(R.string.digest_title)
+                                    1 -> stringResource(R.string.following_title)
+                                    2 -> stringResource(R.string.notifications_title)
+                                    else -> stringResource(R.string.search_title)
                                 }
                                 Text(activeAccount?.let { "$title · @${it.handle}" } ?: title)
                             },
@@ -302,6 +331,18 @@ class MainActivity : ComponentActivity() {
                                     icon = { Icon(Icons.Outlined.Person, contentDescription = null) },
                                     label = { Text(stringResource(R.string.following_title)) },
                                 )
+                                NavigationBarItem(
+                                    selected = selectedTab == 2,
+                                    onClick = { selectedTab = 2 },
+                                    icon = { Icon(Icons.Outlined.Notifications, contentDescription = null) },
+                                    label = { Text(stringResource(R.string.notifications_title)) },
+                                )
+                                NavigationBarItem(
+                                    selected = selectedTab == 3,
+                                    onClick = { selectedTab = 3 },
+                                    icon = { Icon(Icons.Outlined.Search, contentDescription = null) },
+                                    label = { Text(stringResource(R.string.search_title)) },
+                                )
                             }
                         }
                     },
@@ -355,37 +396,55 @@ class MainActivity : ComponentActivity() {
                                 }
                             }
                         }
-                    } else if (selectedTab == 0) {
-                        DigestScreen(
-                            items = digestItems,
-                            isRunning = isRunningDigest,
-                            progress = digestProgress,
-                            onCatchMeUp = { runCatchMeUp() },
-                            onCancel = { activeDigestJob?.cancel() },
-                            modifier = Modifier.padding(innerPadding),
-                        )
                     } else {
-                        FollowingScreen(
-                            accounts = evaluatedFollowing,
-                            isLoading = isLoadingFollowing,
-                            onToggleManualExclusion = { followedId, exclude ->
-                                scope.launch {
-                                    if (exclude) {
-                                        database.digestDao().addManualExclusion(
-                                            ManualExclusionEntity(current.serverHost, current.accountId, followedId),
-                                        )
-                                    } else {
-                                        database.digestDao().removeManualExclusion(
-                                            current.serverHost,
-                                            current.accountId,
-                                            followedId,
-                                        )
+                        when (selectedTab) {
+                            0 -> DigestScreen(
+                                items = digestItems,
+                                isRunning = isRunningDigest,
+                                progress = digestProgress,
+                                onCatchMeUp = { runCatchMeUp() },
+                                onCancel = { activeDigestJob?.cancel() },
+                                onOpenDigestItem = { item ->
+                                    openThreadStatusId = item.statusIdsJoined.split(',').firstOrNull { it.isNotBlank() }
+                                },
+                                modifier = Modifier.padding(innerPadding),
+                            )
+                            1 -> FollowingScreen(
+                                accounts = evaluatedFollowing,
+                                isLoading = isLoadingFollowing,
+                                onToggleManualExclusion = { followedId, exclude ->
+                                    scope.launch {
+                                        if (exclude) {
+                                            database.digestDao().addManualExclusion(
+                                                ManualExclusionEntity(current.serverHost, current.accountId, followedId),
+                                            )
+                                        } else {
+                                            database.digestDao().removeManualExclusion(
+                                                current.serverHost,
+                                                current.accountId,
+                                                followedId,
+                                            )
+                                        }
+                                        refreshFollowing()
                                     }
-                                    refreshFollowing()
-                                }
-                            },
-                            modifier = Modifier.padding(innerPadding),
-                        )
+                                },
+                                modifier = Modifier.padding(innerPadding),
+                            )
+                            2 -> NotificationsScreen(
+                                context = current,
+                                backend = backend,
+                                onOpenThread = { openThreadStatusId = it },
+                                onOpenProfile = { openProfileAccount = it },
+                                modifier = Modifier.padding(innerPadding),
+                            )
+                            else -> SearchScreen(
+                                context = current,
+                                backend = backend,
+                                onOpenThread = { openThreadStatusId = it },
+                                onOpenProfile = { openProfileAccount = it },
+                                modifier = Modifier.padding(innerPadding),
+                            )
+                        }
                     }
 
                     if (showAddDialog) {
@@ -426,6 +485,7 @@ class MainActivity : ComponentActivity() {
                             },
                         )
                     }
+                }
                 }
             }
         }

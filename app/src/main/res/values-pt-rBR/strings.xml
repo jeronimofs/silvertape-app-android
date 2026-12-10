@@ -3,6 +3,8 @@
     <string name="app_name">SilverTape</string>
     <string name="digest_title">Resumo</string>
     <string name="following_title">Seguindo</string>
+    <string name="notifications_title">Notificações</string>
+    <string name="search_title">Buscar</string>
     <string name="ai_disclosure">Os resumos são gerados no seu dispositivo por uma IA e podem conter erros. Toque em um item para ler as postagens originais.</string>
     <string name="accounts_switch">Trocar conta</string>
     <string name="accounts_add">Adicionar conta</string>
@@ -22,4 +24,21 @@
     <string name="following_not_summarized">Não resumido</string>
     <string name="following_matched_excerpt">Trecho detectado: \"%1$s\"</string>
     <string name="following_manual_exclude">Excluir do resumo</string>
+    <string name="thread_title">Conversa</string>
+    <string name="thread_unavailable">Esta postagem não está mais disponível.</string>
+    <string name="nav_back">Voltar</string>
+    <string name="action_favourite">Favoritar</string>
+    <string name="action_boost">Impulsionar</string>
+    <string name="action_bookmark">Salvar</string>
+    <string name="action_report">Denunciar</string>
+    <string name="report_reason_hint">Motivo da denúncia</string>
+    <string name="notifications_empty">Nenhuma notificação ainda.</string>
+    <string name="search_hint">Buscar contas, hashtags ou URLs</string>
+    <string name="search_accounts">Contas</string>
+    <string name="search_posts">Postagens</string>
+    <string name="search_hashtags">Hashtags</string>
+    <string name="action_follow">Seguir</string>
+    <string name="action_mute">Silenciar</string>
+    <string name="action_block">Bloquear</string>
+    <string name="action_block_domain">Bloquear %1$s</string>
 </resources>

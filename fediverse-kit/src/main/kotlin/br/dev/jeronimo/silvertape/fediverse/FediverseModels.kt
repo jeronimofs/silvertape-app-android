@@ -193,6 +193,40 @@ data class Status(
     @SerialName("media_attachments") val mediaAttachments: List<MediaAttachment> = emptyList(),
     val poll: Poll? = null,
     val filtered: List<FilterResult> = emptyList(),
+    val favourited: Boolean? = null,
+    val reblogged: Boolean? = null,
+    val bookmarked: Boolean? = null,
+    @SerialName("favourites_count") val favouritesCount: Int = 0,
+    @SerialName("reblogs_count") val reblogsCount: Int = 0,
+    @SerialName("replies_count") val repliesCount: Int = 0,
+)
+
+@Serializable
+data class StatusContext(
+    val ancestors: List<Status> = emptyList(),
+    val descendants: List<Status> = emptyList(),
+)
+
+@Serializable
+data class NotificationItem(
+    val id: String,
+    val type: String = "",
+    @SerialName("created_at") val createdAt: String = "",
+    val account: Account? = null,
+    val status: Status? = null,
+)
+
+@Serializable
+data class TagItem(
+    val name: String = "",
+    val url: String = "",
+)
+
+@Serializable
+data class SearchResults(
+    val accounts: List<Account> = emptyList(),
+    val statuses: List<Status> = emptyList(),
+    val hashtags: List<TagItem> = emptyList(),
 )
 
 @Serializable

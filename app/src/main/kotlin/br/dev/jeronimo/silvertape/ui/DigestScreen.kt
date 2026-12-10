@@ -38,6 +38,7 @@ fun DigestScreen(
     progress: DigestProgress?,
     onCatchMeUp: () -> Unit,
     onCancel: () -> Unit,
+    onOpenDigestItem: (DigestItemEntity) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -98,6 +99,7 @@ fun DigestScreen(
                     items(items, key = { it.clusterId }) { item ->
                         val postCount = item.statusIdsJoined.split(',').count { it.isNotBlank() }
                         Card(
+                            onClick = { onOpenDigestItem(item) },
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 16.dp, vertical = 6.dp),
