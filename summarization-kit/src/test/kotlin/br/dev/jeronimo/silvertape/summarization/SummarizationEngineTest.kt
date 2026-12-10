@@ -114,4 +114,35 @@ class SummarizationEngineTest {
         engine.unload()
         assertEquals(99L, freedHandle)
     }
+
+    @Test
+    fun geminiNanoHandlesSafetyBlockWithoutRetryingAndFlagsUnsupportedLocale() = runTest {
+        var generateCalls = 0
+        val adapter = object : GeminiNanoAdapter {
+            override suspend fun checkStatus() = GeminiNanoStatus.AVAILABLE
+            override suspend fun isLanguageSupported(languageTag: String) = languageTag.startsWith("en")
+            override suspend fun generate(systemPrompt: String, userMessage: String): String {
+                generateCalls++
+                throw GeminiNanoException.SafetyBlocked("Blocked by guardrail")
+            }
+        }
+        val engine = GeminiNanoEngine(adapter)
+        engine.prepare()
+
+        val blocked = engine.summarize(
+            ClusterRequest("c5", "en", 2, listOf(ClusterPost("1", "Alice", "2026-12-10T10:00:00Z", "Post"))),
+        )
+        assertEquals(1, generateCalls)
+        assertEquals(OutputValidator.FALLBACK_UNSUMMARIZABLE, blocked.text)
+
+        var threwUnsupported = false
+        try {
+            engine.summarize(
+                ClusterRequest("c6", "pt-BR", 2, listOf(ClusterPost("2", "Bob", "2026-12-10T10:00:00Z", "Olá"))),
+            )
+        } catch (_: GeminiNanoException.UnsupportedLanguage) {
+            threwUnsupported = true
+        }
+        assertTrue(threwUnsupported)
+    }
 }

@@ -11,7 +11,7 @@ Development order: **Android first → iOS** (§0.1 #7).
 | ContentKit (HTML, OptOut, Clustering, ThreadSplitter) | §7, §10 | Fase 2 (Done) | Fase 2 (Done) | — |
 | Following Red List & Digest Pipeline (Mock) | §7 | Fase 3 (Done) | Fase 3 (Done) | — |
 | Self-hosted LLM + ModelStore | §6.3, §6.4 | Fase 4 (Done) | Fase 4 (Done) | Benchmarks on physical Moto G56 / Galaxy S25 Plus / iPhone 15 pending |
-| System LLM Engine (Gemini Nano / Foundation Models) | §6.2 | Pending Fase 5 | Pending Fase 5 | — |
+| System LLM Engine (Gemini Nano / Foundation Models) | §6.2 | Fase 5 (Done) | Fase 5 (Done) | Android ML Kit GenAI artifact gated on §3.2 audit |
 | Thread View, Interactions, Notifications, Search, Profiles | §5.1 | Pending Fase 6 | Pending Fase 6 | — |
 | Compose, Media, Long-Thread Posting | §5.1, §10 | Pending Fase 7 | Pending Fase 7 | — |
 | Settings, i18n (en, pt-BR), A11y, Store Readiness | §13, §14 | Pending Fase 8 | Pending Fase 8 | — |
