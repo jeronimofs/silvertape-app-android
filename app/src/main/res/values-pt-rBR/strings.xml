@@ -55,4 +55,21 @@
     <string name="compose_add_media">Adicionar foto/vídeo</string>
     <string name="compose_alt_text">Texto alternativo da mídia %1$d</string>
     <string name="compose_preview_title">Prévia da sequência (editável)</string>
+    <string name="settings_title">Configurações</string>
+    <string name="settings_ai_section">IA no dispositivo</string>
+    <string name="settings_force_self_hosted">Forçar motor local (llama.cpp)</string>
+    <string name="settings_download_model">Baixar modelo (~1,1 GB)</string>
+    <string name="settings_delete_model">Excluir modelo baixado</string>
+    <string name="settings_metered_warning">Você está em uma conexão limitada. Baixar ~1,1 GB de pesos do modelo mesmo assim?</string>
+    <string name="settings_digest_section">Resumo</string>
+    <string name="settings_lookback">Janela inicial do resumo</string>
+    <string name="settings_include_boosts">Incluir impulsos no resumo</string>
+    <string name="settings_include_cw_body">Incluir texto oculto por aviso de conteúdo</string>
+    <string name="settings_clear_history">Limpar histórico de resumos</string>
+    <string name="settings_about_section">Sobre</string>
+    <string name="settings_about_summary">SilverTape · Copyright 2026 Jerônimo Fagundes da Silva · PolyForm Noncommercial 1.0.0</string>
+    <string name="settings_ugc_contact">Contato de suporte e moderação: https://github.com/jeronimofs/silvertape-app-android</string>
+    <string name="settings_acknowledgements">Licenças e agradecimentos</string>
+    <string name="settings_privacy">Privacidade</string>
+    <string name="settings_privacy_body">Nenhum dado coletado ou compartilhado. Toda sumarização roda no seu dispositivo. Conexões são feitas apenas aos seus servidores fediverse e ao host do modelo quando você aprova o download.</string>
 </resources>

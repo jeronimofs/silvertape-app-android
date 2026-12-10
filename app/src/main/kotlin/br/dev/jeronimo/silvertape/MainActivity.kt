@@ -26,6 +26,7 @@ import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -62,6 +63,7 @@ import br.dev.jeronimo.silvertape.auth.AccountStore
 import br.dev.jeronimo.silvertape.auth.OAuthCoordinator
 import br.dev.jeronimo.silvertape.content.OptOutMatcher
 import br.dev.jeronimo.silvertape.data.AccountMarkerEntity
+import br.dev.jeronimo.silvertape.data.AppSettingsStore
 import br.dev.jeronimo.silvertape.data.BackendDigestDataSource
 import br.dev.jeronimo.silvertape.data.DigestItemEntity
 import br.dev.jeronimo.silvertape.data.ManualExclusionEntity
@@ -69,6 +71,7 @@ import br.dev.jeronimo.silvertape.data.SilverTapeDatabase
 import br.dev.jeronimo.silvertape.fediverse.Account
 import br.dev.jeronimo.silvertape.fediverse.FediverseApiException
 import br.dev.jeronimo.silvertape.fediverse.MastodonApiBackend
+import br.dev.jeronimo.silvertape.model.ModelStore
 import br.dev.jeronimo.silvertape.summarization.DigestPipeline
 import br.dev.jeronimo.silvertape.summarization.DigestPipelineConfig
 import br.dev.jeronimo.silvertape.summarization.DigestProgress
@@ -80,6 +83,7 @@ import br.dev.jeronimo.silvertape.ui.FollowingScreen
 import br.dev.jeronimo.silvertape.ui.NotificationsScreen
 import br.dev.jeronimo.silvertape.ui.ProfileScreen
 import br.dev.jeronimo.silvertape.ui.SearchScreen
+import br.dev.jeronimo.silvertape.ui.SettingsScreen
 import br.dev.jeronimo.silvertape.ui.ThreadScreen
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.flowOf
@@ -91,6 +95,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var oauthCoordinator: OAuthCoordinator
     private lateinit var database: SilverTapeDatabase
     private lateinit var optOutMatcher: OptOutMatcher
+    private lateinit var settingsStore: AppSettingsStore
+    private lateinit var modelStore: ModelStore
     private val backend = MastodonApiBackend()
     private val snackbarHostState = SnackbarHostState()
 
@@ -100,8 +106,15 @@ class MainActivity : ComponentActivity() {
         accountStore = AccountStore(applicationContext)
         oauthCoordinator = OAuthCoordinator(backend = backend, accountStore = accountStore)
         database = SilverTapeDatabase.get(applicationContext)
+        settingsStore = AppSettingsStore(applicationContext)
+        modelStore = ModelStore(applicationContext)
         val patternsJson = assets.open("OptOutPatterns.json").bufferedReader().use { it.readText() }
         optOutMatcher = OptOutMatcher.fromJson(patternsJson)
+
+        lifecycleScope.launch {
+            val cutoff = System.currentTimeMillis() - (settingsStore.settings.value.retentionDays * 86_400_000L)
+            database.digestDao().deleteExpiredDigests(cutoff)
+        }
 
         intent?.data?.let { uri ->
             lifecycleScope.launch {
@@ -115,6 +128,7 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 val accounts by accountStore.accounts.collectAsState()
                 val activeAccount by accountStore.activeAccount.collectAsState()
+                val userSettings by settingsStore.settings.collectAsState()
                 val scope = rememberCoroutineScope()
                 var selectedTab by remember { mutableIntStateOf(0) }
                 var showAccountMenu by remember { mutableStateOf(false) }
@@ -123,6 +137,7 @@ class MainActivity : ComponentActivity() {
                 var openThreadStatusId by remember { mutableStateOf<String?>(null) }
                 var openProfileAccount by remember { mutableStateOf<Account?>(null) }
                 var showCompose by remember { mutableStateOf(false) }
+                var showSettings by remember { mutableStateOf(false) }
 
                 var isRunningDigest by remember { mutableStateOf(false) }
                 var digestProgress by remember { mutableStateOf<DigestProgress?>(null) }
@@ -171,7 +186,12 @@ class MainActivity : ComponentActivity() {
                             val lang = Locale.getDefault().toLanguageTag()
                             pipeline.run(
                                 dataSource = ds,
-                                config = DigestPipelineConfig(languageTag = lang),
+                                config = DigestPipelineConfig(
+                                    languageTag = lang,
+                                    lookbackHours = userSettings.lookbackHours,
+                                    includeBoosts = userSettings.includeBoosts,
+                                    includeCwBody = userSettings.includeCwBody,
+                                ),
                                 onProgress = { digestProgress = it },
                                 onItemProduced = { item ->
                                     val now = System.currentTimeMillis()
@@ -225,7 +245,21 @@ class MainActivity : ComponentActivity() {
                 val currentAccount = activeAccount
                 val prof = openProfileAccount
                 val threadId = openThreadStatusId
-                if (currentAccount != null && showCompose) {
+                if (showSettings) {
+                    SettingsScreen(
+                        settings = userSettings,
+                        modelStore = modelStore,
+                        onUpdateSettings = { settingsStore.update(it) },
+                        onClearDigestHistory = {
+                            currentAccount?.let { acct ->
+                                scope.launch {
+                                    database.digestDao().clearDigestsForAccount(acct.serverHost, acct.accountId)
+                                }
+                            }
+                        },
+                        onBack = { showSettings = false },
+                    )
+                } else if (currentAccount != null && showCompose) {
                     ComposeScreen(
                         context = currentAccount,
                         backend = backend,
@@ -277,6 +311,12 @@ class MainActivity : ComponentActivity() {
                                             contentDescription = stringResource(R.string.digest_catch_up),
                                         )
                                     }
+                                }
+                                IconButton(onClick = { showSettings = true }) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Settings,
+                                        contentDescription = stringResource(R.string.settings_title),
+                                    )
                                 }
                                 Box {
                                     IconButton(onClick = { showAccountMenu = true }) {

@@ -14,7 +14,7 @@ Development order: **Android first → iOS** (§0.1 #7).
 | System LLM Engine (Gemini Nano / Foundation Models) | §6.2 | Fase 5 (Done) | Fase 5 (Done) | Android ML Kit GenAI artifact gated on §3.2 audit |
 | Thread View, Interactions, Notifications, Search, Profiles | §5.1 | Fase 6 (Done) | Fase 6 (Done) | — |
 | Compose, Media, Long-Thread Posting | §5.1, §10 | Fase 7 (Done) | Fase 7 (Done) | — |
-| Settings, i18n (en, pt-BR), A11y, Store Readiness | §13, §14 | Pending Fase 8 | Pending Fase 8 | — |
+| Settings, i18n (en, pt-BR), A11y, Store Readiness | §13, §14 | Fase 8 (Done) | Fase 8 (Done) | — |
 
 ## Recorded Platform Exceptions
 
