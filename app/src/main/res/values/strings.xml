@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SilverTape</string>
+    <string name="digest_title">Digest</string>
+    <string name="ai_disclosure">Summaries are generated on your device by an AI and may contain mistakes. Tap an item to read the original posts.</string>
+</resources>

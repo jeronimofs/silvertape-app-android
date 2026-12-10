@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "defaultBaseModel": "Qwen/Qwen3-1.7B",
+  "alternativeBaseModel": "Qwen/Qwen2.5-1.5B-Instruct",
+  "license": "Apache-2.0",
+  "contextTokenLimit": 4096,
+  "reservedPromptAndOutputTokens": 700,
+  "generation": {
+    "temperature": 0.3,
+    "maxTokens": 160,
+    "seed": 42
+  },
+  "platforms": {
+    "ios": {
+      "defaultRepo": "mlx-community/Qwen3-1.7B-4bit",
+      "alternativeRepo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+      "pinnedRevision": "PENDING_FASE_4"
+    },
+    "android": {
+      "format": "GGUF",
+      "defaultQuantization": "Q4_K_M",
+      "pinnedRevision": "PENDING_FASE_4"
+    }
+  }
+}

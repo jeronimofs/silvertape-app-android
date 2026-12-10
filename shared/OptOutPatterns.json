@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "description": "Multilingual AI opt-out patterns (§7.2). Evaluated deterministically on normalized text (NFKC, case-folded, diacritics stripped).",
+  "patterns": [
+    { "id": "en-no-ai", "lang": "en", "regex": "\\b(no[\\s._-]*a\\.?i\\.?|ai[\\s._-]*free|no[\\s._-]*llms?|no[\\s._-]*gen[\\s._-]*ai|no[\\s._-]*generative[\\s._-]*ai)\\b", "configurable": false },
+    { "id": "en-no-ai-use", "lang": "en", "regex": "\\b(do\\s+not|don'?t)\\s+(use|feed|scrape|train|summarize)\\b.{0,40}\\b(ai|llm|model|posts?)\\b", "configurable": false },
+    { "id": "en-no-summaries", "lang": "en", "regex": "\\b(do\\s+not\\s+summarize|no\\s+summar(y|ies))\\b", "configurable": false },
+    { "id": "en-no-bots", "lang": "en", "regex": "\\b(no\\s+bots|bots\\s+not\\s+welcome)\\b", "configurable": true },
+    { "id": "pt-sem-ia", "lang": "pt", "regex": "\\b(sem\\s+ia|nada\\s+de\\s+ia|proibido\\s+ia|contra\\s+ia|sem\\s+inteligencia\\s+artificial|nao\\s+(use|treine)\\s+ia)\\b", "configurable": false }
+  ]
+}
