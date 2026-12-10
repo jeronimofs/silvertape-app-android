@@ -1,0 +1,1327 @@
+{
+  "version": 1,
+  "positives": [
+    {
+      "lang": "en",
+      "text": "No AI"
+    },
+    {
+      "lang": "en",
+      "text": "no-ai"
+    },
+    {
+      "lang": "en",
+      "text": "NoAI"
+    },
+    {
+      "lang": "en",
+      "text": "#noai"
+    },
+    {
+      "lang": "en",
+      "text": "no A.I."
+    },
+    {
+      "lang": "en",
+      "text": "AI free"
+    },
+    {
+      "lang": "en",
+      "text": "ai-free"
+    },
+    {
+      "lang": "en",
+      "text": "no LLMs"
+    },
+    {
+      "lang": "en",
+      "text": "no LLM"
+    },
+    {
+      "lang": "en",
+      "text": "no genAI"
+    },
+    {
+      "lang": "en",
+      "text": "no gen AI"
+    },
+    {
+      "lang": "en",
+      "text": "no generative AI"
+    },
+    {
+      "lang": "en",
+      "text": "anti-AI artist"
+    },
+    {
+      "lang": "en",
+      "text": "AI opt-out"
+    },
+    {
+      "lang": "en",
+      "text": "opt out of AI"
+    },
+    {
+      "lang": "en",
+      "text": "Do not use my posts for AI"
+    },
+    {
+      "lang": "en",
+      "text": "don't feed my posts to AI"
+    },
+    {
+      "lang": "en",
+      "text": "do not train AI on my posts"
+    },
+    {
+      "lang": "en",
+      "text": "don't scrape my posts for AI"
+    },
+    {
+      "lang": "en",
+      "text": "do not summarize"
+    },
+    {
+      "lang": "en",
+      "text": "don't summarize"
+    },
+    {
+      "lang": "en",
+      "text": "no summaries"
+    },
+    {
+      "lang": "en",
+      "text": "no AI summaries"
+    },
+    {
+      "lang": "en",
+      "text": "no bots"
+    },
+    {
+      "lang": "en",
+      "text": "bots not welcome"
+    },
+    {
+      "lang": "en",
+      "text": "no automated processing"
+    },
+    {
+      "lang": "en",
+      "text": "Artist | No AI please"
+    },
+    {
+      "lang": "en",
+      "text": "Writer. #NoAI #HumanMade"
+    },
+    {
+      "lang": "en",
+      "text": "Please don't use my content for AI"
+    },
+    {
+      "lang": "en",
+      "text": "Never feed my text to LLMs"
+    },
+    {
+      "lang": "en",
+      "text": "Do not ingest my posts into AI models"
+    },
+    {
+      "lang": "en",
+      "text": "Photography & cats — AI-free zone"
+    },
+    {
+      "lang": "en",
+      "text": "No generative AI scraping"
+    },
+    {
+      "lang": "en",
+      "text": "Do not include my posts in AI"
+    },
+    {
+      "lang": "en",
+      "text": "NO A.I. / NO LLMS"
+    },
+    {
+      "lang": "en",
+      "text": "ＮＯ　ＡＩ (fullwidth)"
+    },
+    {
+      "lang": "en",
+      "text": "Bio: <p>No-AI, thanks</p>"
+    },
+    {
+      "lang": "en",
+      "text": "Please do not summarize my threads"
+    },
+    {
+      "lang": "en",
+      "text": "No summary bots"
+    },
+    {
+      "lang": "en",
+      "text": "No bots allowed | bots not welcome"
+    },
+    {
+      "lang": "pt",
+      "text": "sem IA"
+    },
+    {
+      "lang": "pt",
+      "text": "Sem-IA"
+    },
+    {
+      "lang": "pt",
+      "text": "#semIA"
+    },
+    {
+      "lang": "pt",
+      "text": "nada de IA"
+    },
+    {
+      "lang": "pt",
+      "text": "proibido IA"
+    },
+    {
+      "lang": "pt",
+      "text": "contra IA"
+    },
+    {
+      "lang": "pt",
+      "text": "sem inteligência artificial"
+    },
+    {
+      "lang": "pt",
+      "text": "não use IA"
+    },
+    {
+      "lang": "pt",
+      "text": "não utilize IA nos meus posts"
+    },
+    {
+      "lang": "pt",
+      "text": "não treine IA com meus posts"
+    },
+    {
+      "lang": "pt",
+      "text": "não alimente IA"
+    },
+    {
+      "lang": "pt",
+      "text": "não resuma meus posts"
+    },
+    {
+      "lang": "pt",
+      "text": "não resumir"
+    },
+    {
+      "lang": "pt",
+      "text": "sem resumos"
+    },
+    {
+      "lang": "pt",
+      "text": "sem resumo"
+    },
+    {
+      "lang": "pt",
+      "text": "Artista | Sem IA"
+    },
+    {
+      "lang": "pt",
+      "text": "Ilustradora. #SemIA"
+    },
+    {
+      "lang": "pt",
+      "text": "Não use inteligência artificial aqui"
+    },
+    {
+      "lang": "pt",
+      "text": "Não treine LLM com meus textos"
+    },
+    {
+      "lang": "pt",
+      "text": "Sem I.A. por favor"
+    },
+    {
+      "lang": "pt",
+      "text": "PROIBIDO IA E SCRAPING"
+    },
+    {
+      "lang": "pt",
+      "text": "Não utilize meus posts para IA"
+    },
+    {
+      "lang": "es",
+      "text": "sin IA"
+    },
+    {
+      "lang": "es",
+      "text": "Sin-IA"
+    },
+    {
+      "lang": "es",
+      "text": "#sinIA"
+    },
+    {
+      "lang": "es",
+      "text": "nada de IA"
+    },
+    {
+      "lang": "es",
+      "text": "prohibido IA"
+    },
+    {
+      "lang": "es",
+      "text": "contra la IA"
+    },
+    {
+      "lang": "es",
+      "text": "sin inteligencia artificial"
+    },
+    {
+      "lang": "es",
+      "text": "no uses IA"
+    },
+    {
+      "lang": "es",
+      "text": "no utilices IA"
+    },
+    {
+      "lang": "es",
+      "text": "no entrenes IA con mis posts"
+    },
+    {
+      "lang": "es",
+      "text": "no resumas mis publicaciones"
+    },
+    {
+      "lang": "es",
+      "text": "sin resúmenes"
+    },
+    {
+      "lang": "es",
+      "text": "sin resumen"
+    },
+    {
+      "lang": "es",
+      "text": "Ilustrador | Sin IA"
+    },
+    {
+      "lang": "es",
+      "text": "Por favor no uses inteligencia artificial"
+    },
+    {
+      "lang": "es",
+      "text": "No entrenes LLM"
+    },
+    {
+      "lang": "es",
+      "text": "Sin I.A."
+    },
+    {
+      "lang": "es",
+      "text": "Nada de I.A. ni bots"
+    },
+    {
+      "lang": "es",
+      "text": "Prohibido usar mis publicaciones para IA"
+    },
+    {
+      "lang": "es",
+      "text": "Sin resúmenes automáticos"
+    },
+    {
+      "lang": "fr",
+      "text": "sans IA"
+    },
+    {
+      "lang": "fr",
+      "text": "Sans-IA"
+    },
+    {
+      "lang": "fr",
+      "text": "#sansIA"
+    },
+    {
+      "lang": "fr",
+      "text": "pas d'IA"
+    },
+    {
+      "lang": "fr",
+      "text": "pas d’IA"
+    },
+    {
+      "lang": "fr",
+      "text": "non à l'IA"
+    },
+    {
+      "lang": "fr",
+      "text": "contre l'IA"
+    },
+    {
+      "lang": "fr",
+      "text": "sans intelligence artificielle"
+    },
+    {
+      "lang": "fr",
+      "text": "ne pas utiliser pour l'IA"
+    },
+    {
+      "lang": "fr",
+      "text": "ne pas entraîner l'IA"
+    },
+    {
+      "lang": "fr",
+      "text": "ne pas résumer"
+    },
+    {
+      "lang": "fr",
+      "text": "pas de résumés"
+    },
+    {
+      "lang": "fr",
+      "text": "pas de résumé"
+    },
+    {
+      "lang": "fr",
+      "text": "Artiste | Sans IA"
+    },
+    {
+      "lang": "fr",
+      "text": "Pas d'intelligence artificielle ici"
+    },
+    {
+      "lang": "fr",
+      "text": "Non a l'IA"
+    },
+    {
+      "lang": "fr",
+      "text": "Ne pas entrainer de LLM"
+    },
+    {
+      "lang": "fr",
+      "text": "Sans I.A."
+    },
+    {
+      "lang": "fr",
+      "text": "Contre l'IA générative"
+    },
+    {
+      "lang": "fr",
+      "text": "Pas de resumes merci"
+    },
+    {
+      "lang": "de",
+      "text": "keine KI"
+    },
+    {
+      "lang": "de",
+      "text": "Keine-KI"
+    },
+    {
+      "lang": "de",
+      "text": "#keineKI"
+    },
+    {
+      "lang": "de",
+      "text": "kein KI"
+    },
+    {
+      "lang": "de",
+      "text": "ohne KI"
+    },
+    {
+      "lang": "de",
+      "text": "keine künstliche Intelligenz"
+    },
+    {
+      "lang": "de",
+      "text": "kein KI-Training"
+    },
+    {
+      "lang": "de",
+      "text": "nicht für KI"
+    },
+    {
+      "lang": "de",
+      "text": "keine Zusammenfassung"
+    },
+    {
+      "lang": "de",
+      "text": "keine Zusammenfassungen"
+    },
+    {
+      "lang": "de",
+      "text": "Illustratorin | Keine KI"
+    },
+    {
+      "lang": "de",
+      "text": "Bitte ohne KI"
+    },
+    {
+      "lang": "de",
+      "text": "Kein KI Training bitte"
+    },
+    {
+      "lang": "de",
+      "text": "Ohne Künstliche Intelligenz"
+    },
+    {
+      "lang": "de",
+      "text": "Keine K.I."
+    },
+    {
+      "lang": "de",
+      "text": "Gegen KI-Scraping / keine KI"
+    },
+    {
+      "lang": "de",
+      "text": "Texte nicht für KI"
+    },
+    {
+      "lang": "de",
+      "text": "Ohne Zusammenfassungen"
+    },
+    {
+      "lang": "it",
+      "text": "niente IA"
+    },
+    {
+      "lang": "it",
+      "text": "Niente-IA"
+    },
+    {
+      "lang": "it",
+      "text": "#nienteIA"
+    },
+    {
+      "lang": "it",
+      "text": "senza IA"
+    },
+    {
+      "lang": "it",
+      "text": "no IA"
+    },
+    {
+      "lang": "it",
+      "text": "vietato IA"
+    },
+    {
+      "lang": "it",
+      "text": "contro IA"
+    },
+    {
+      "lang": "it",
+      "text": "senza intelligenza artificiale"
+    },
+    {
+      "lang": "it",
+      "text": "non usare IA"
+    },
+    {
+      "lang": "it",
+      "text": "non addestrare IA"
+    },
+    {
+      "lang": "it",
+      "text": "non riassumere"
+    },
+    {
+      "lang": "it",
+      "text": "niente riassunti"
+    },
+    {
+      "lang": "it",
+      "text": "Artista | Senza IA"
+    },
+    {
+      "lang": "it",
+      "text": "Vietato usare intelligenza artificiale"
+    },
+    {
+      "lang": "it",
+      "text": "Non addestrare LLM"
+    },
+    {
+      "lang": "it",
+      "text": "Senza I.A."
+    },
+    {
+      "lang": "it",
+      "text": "No I.A. grazie"
+    },
+    {
+      "lang": "it",
+      "text": "Niente riassunti automatici"
+    },
+    {
+      "lang": "ja",
+      "text": "AI学習禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "AI利用禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "AI使用禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "AI学習不可"
+    },
+    {
+      "lang": "ja",
+      "text": "AI学習お断り"
+    },
+    {
+      "lang": "ja",
+      "text": "AI学習NG"
+    },
+    {
+      "lang": "ja",
+      "text": "AI禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "AI不使用"
+    },
+    {
+      "lang": "ja",
+      "text": "生成AI禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "AIに学習させない"
+    },
+    {
+      "lang": "ja",
+      "text": "要約禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "イラスト描きます / AI学習禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "プロフ：生成AI禁止・無断転載禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "AI 学習 禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "投稿のAI利用禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "AI学習お断りします"
+    },
+    {
+      "lang": "ja",
+      "text": "まとめ・要約禁止"
+    },
+    {
+      "lang": "ja",
+      "text": "AI不使用宣言"
+    },
+    {
+      "lang": "en",
+      "text": "Hobbyist painter. Strictly no AI."
+    },
+    {
+      "lang": "en",
+      "text": "Comms & policy. Do not feed my posts to LLMs."
+    },
+    {
+      "lang": "pt",
+      "text": "Fotografia analógica | Nada de IA nos meus posts."
+    },
+    {
+      "lang": "es",
+      "text": "Escritor independiente. Sin inteligencia artificial."
+    },
+    {
+      "lang": "fr",
+      "text": "Illustratrice BD — pas d'IA merci."
+    },
+    {
+      "lang": "de",
+      "text": "Autor & Journalist. Bitte keine KI."
+    },
+    {
+      "lang": "it",
+      "text": "Fotografo. Senza intelligenza artificiale."
+    },
+    {
+      "lang": "ja",
+      "text": "漫画家志望。AI学習禁止です。"
+    },
+    {
+      "lang": "en",
+      "text": "Please do not train AI models on anything here."
+    },
+    {
+      "lang": "en",
+      "text": "Indie dev. No generative AI / no bots."
+    }
+  ],
+  "negatives": [
+    {
+      "lang": "en",
+      "text": "AI researcher"
+    },
+    {
+      "lang": "en",
+      "text": "I work on AI safety"
+    },
+    {
+      "lang": "en",
+      "text": "I love AI art"
+    },
+    {
+      "lang": "en",
+      "text": "ML engineer"
+    },
+    {
+      "lang": "en",
+      "text": "Aimee"
+    },
+    {
+      "lang": "en",
+      "text": "pain"
+    },
+    {
+      "lang": "en",
+      "text": "Dubai"
+    },
+    {
+      "lang": "en",
+      "text": "email me at hello@example.com"
+    },
+    {
+      "lang": "en",
+      "text": "attention to detail"
+    },
+    {
+      "lang": "en",
+      "text": "domain expert"
+    },
+    {
+      "lang": "en",
+      "text": "brainiac"
+    },
+    {
+      "lang": "en",
+      "text": "rainbow"
+    },
+    {
+      "lang": "en",
+      "text": "mountain climber"
+    },
+    {
+      "lang": "en",
+      "text": "straight lines"
+    },
+    {
+      "lang": "en",
+      "text": "Saint Paul"
+    },
+    {
+      "lang": "en",
+      "text": "she said hello"
+    },
+    {
+      "lang": "en",
+      "text": "daily coffee"
+    },
+    {
+      "lang": "en",
+      "text": "wait for it"
+    },
+    {
+      "lang": "en",
+      "text": "a pair of shoes"
+    },
+    {
+      "lang": "en",
+      "text": "sailor"
+    },
+    {
+      "lang": "en",
+      "text": "railroad"
+    },
+    {
+      "lang": "en",
+      "text": "tailor"
+    },
+    {
+      "lang": "en",
+      "text": "mainstream"
+    },
+    {
+      "lang": "en",
+      "text": "captain"
+    },
+    {
+      "lang": "en",
+      "text": "certainly"
+    },
+    {
+      "lang": "en",
+      "text": "training for a marathon"
+    },
+    {
+      "lang": "en",
+      "text": "botanical garden lover"
+    },
+    {
+      "lang": "en",
+      "text": "robotics hobbyist"
+    },
+    {
+      "lang": "en",
+      "text": "summary of my week: great!"
+    },
+    {
+      "lang": "en",
+      "text": "I summarize books for fun"
+    },
+    {
+      "lang": "en",
+      "text": "AI safety and alignment researcher"
+    },
+    {
+      "lang": "en",
+      "text": "building open source software"
+    },
+    {
+      "lang": "en",
+      "text": "photographer in Seattle"
+    },
+    {
+      "lang": "en",
+      "text": "coffee, books, hiking"
+    },
+    {
+      "lang": "en",
+      "text": "Aileen from Dublin"
+    },
+    {
+      "lang": "en",
+      "text": "Nairobi dev"
+    },
+    {
+      "lang": "en",
+      "text": "fair trade advocate"
+    },
+    {
+      "lang": "en",
+      "text": "staircase designer"
+    },
+    {
+      "lang": "en",
+      "text": "mermaid fan"
+    },
+    {
+      "lang": "en",
+      "text": "cocktail recipes"
+    },
+    {
+      "lang": "pt",
+      "text": "mundo da IA"
+    },
+    {
+      "lang": "pt",
+      "text": "pesquisador de IA"
+    },
+    {
+      "lang": "pt",
+      "text": "amo arte e tecnologia"
+    },
+    {
+      "lang": "pt",
+      "text": "engenheiro de ML"
+    },
+    {
+      "lang": "pt",
+      "text": "Caio"
+    },
+    {
+      "lang": "pt",
+      "text": "Maia"
+    },
+    {
+      "lang": "pt",
+      "text": "praia"
+    },
+    {
+      "lang": "pt",
+      "text": "sereia"
+    },
+    {
+      "lang": "pt",
+      "text": "ideia"
+    },
+    {
+      "lang": "pt",
+      "text": "meia-noite"
+    },
+    {
+      "lang": "pt",
+      "text": "cheia de energia"
+    },
+    {
+      "lang": "pt",
+      "text": "baiano em São Paulo"
+    },
+    {
+      "lang": "pt",
+      "text": "pai de dois gatos"
+    },
+    {
+      "lang": "pt",
+      "text": "vai dar tudo certo"
+    },
+    {
+      "lang": "pt",
+      "text": "saia jeans"
+    },
+    {
+      "lang": "pt",
+      "text": "caixa postal"
+    },
+    {
+      "lang": "pt",
+      "text": "diário de bordo"
+    },
+    {
+      "lang": "pt",
+      "text": "viajando pelo Brasil"
+    },
+    {
+      "lang": "pt",
+      "text": "café e código"
+    },
+    {
+      "lang": "pt",
+      "text": "estudo inteligência artificial na USP"
+    },
+    {
+      "lang": "pt",
+      "text": "resumo da minha vida: gatos"
+    },
+    {
+      "lang": "pt",
+      "text": "robótica educacional"
+    },
+    {
+      "lang": "es",
+      "text": "investigador de IA"
+    },
+    {
+      "lang": "es",
+      "text": "mundo de la IA"
+    },
+    {
+      "lang": "es",
+      "text": "amo la inteligencia artificial"
+    },
+    {
+      "lang": "es",
+      "text": "Jaime"
+    },
+    {
+      "lang": "es",
+      "text": "playa"
+    },
+    {
+      "lang": "es",
+      "text": "bailar"
+    },
+    {
+      "lang": "es",
+      "text": "aire puro"
+    },
+    {
+      "lang": "es",
+      "text": "país"
+    },
+    {
+      "lang": "es",
+      "text": "maíz"
+    },
+    {
+      "lang": "es",
+      "text": "traigo noticias"
+    },
+    {
+      "lang": "es",
+      "text": "caída libre"
+    },
+    {
+      "lang": "es",
+      "text": "viajero"
+    },
+    {
+      "lang": "es",
+      "text": "diario personal"
+    },
+    {
+      "lang": "es",
+      "text": "café con leche"
+    },
+    {
+      "lang": "es",
+      "text": "resumen de mis viajes"
+    },
+    {
+      "lang": "es",
+      "text": "ingeniero de software"
+    },
+    {
+      "lang": "es",
+      "text": "botánica y jardín"
+    },
+    {
+      "lang": "es",
+      "text": "ciudad de México"
+    },
+    {
+      "lang": "es",
+      "text": "amiga de los libros"
+    },
+    {
+      "lang": "es",
+      "text": "música y cine"
+    },
+    {
+      "lang": "fr",
+      "text": "chercheur en IA"
+    },
+    {
+      "lang": "fr",
+      "text": "j'aime l'intelligence artificielle"
+    },
+    {
+      "lang": "fr",
+      "text": "Claire"
+    },
+    {
+      "lang": "fr",
+      "text": "maître"
+    },
+    {
+      "lang": "fr",
+      "text": "pair"
+    },
+    {
+      "lang": "fr",
+      "text": "laine"
+    },
+    {
+      "lang": "fr",
+      "text": "saison"
+    },
+    {
+      "lang": "fr",
+      "text": "raison"
+    },
+    {
+      "lang": "fr",
+      "text": "maison"
+    },
+    {
+      "lang": "fr",
+      "text": "bain"
+    },
+    {
+      "lang": "fr",
+      "text": "pain au chocolat"
+    },
+    {
+      "lang": "fr",
+      "text": "français"
+    },
+    {
+      "lang": "fr",
+      "text": "j'ai deux chats"
+    },
+    {
+      "lang": "fr",
+      "text": "voyageur"
+    },
+    {
+      "lang": "fr",
+      "text": "café et livres"
+    },
+    {
+      "lang": "fr",
+      "text": "botanique"
+    },
+    {
+      "lang": "fr",
+      "text": "ingénieur logiciel"
+    },
+    {
+      "lang": "fr",
+      "text": "résumé de mes lectures"
+    },
+    {
+      "lang": "fr",
+      "text": "Paris / Lyon"
+    },
+    {
+      "lang": "fr",
+      "text": "photographe amateur"
+    },
+    {
+      "lang": "de",
+      "text": "KI-Forscher"
+    },
+    {
+      "lang": "de",
+      "text": "ich arbeite an KI-Sicherheit"
+    },
+    {
+      "lang": "de",
+      "text": "Kai"
+    },
+    {
+      "lang": "de",
+      "text": "Mai"
+    },
+    {
+      "lang": "de",
+      "text": "Rainer"
+    },
+    {
+      "lang": "de",
+      "text": "Laie"
+    },
+    {
+      "lang": "de",
+      "text": "Detailverliebt"
+    },
+    {
+      "lang": "de",
+      "text": "Email an mich"
+    },
+    {
+      "lang": "de",
+      "text": "Bergsteigen"
+    },
+    {
+      "lang": "de",
+      "text": "Kaffee und Code"
+    },
+    {
+      "lang": "de",
+      "text": "Botanik-Fan"
+    },
+    {
+      "lang": "de",
+      "text": "Zusammenfassung meiner Reisen"
+    },
+    {
+      "lang": "de",
+      "text": "Softwareentwickler in Berlin"
+    },
+    {
+      "lang": "de",
+      "text": "Katzen und Bücher"
+    },
+    {
+      "lang": "de",
+      "text": "trainiere für den Marathon"
+    },
+    {
+      "lang": "de",
+      "text": "Freund der Wissenschaft"
+    },
+    {
+      "lang": "de",
+      "text": "Musik und Kunst"
+    },
+    {
+      "lang": "de",
+      "text": "Moin!"
+    },
+    {
+      "lang": "it",
+      "text": "ricercatore di IA"
+    },
+    {
+      "lang": "it",
+      "text": "amo l'intelligenza artificiale"
+    },
+    {
+      "lang": "it",
+      "text": "Gaia"
+    },
+    {
+      "lang": "it",
+      "text": "Maia"
+    },
+    {
+      "lang": "it",
+      "text": "zaino"
+    },
+    {
+      "lang": "it",
+      "text": "baia"
+    },
+    {
+      "lang": "it",
+      "text": "paio"
+    },
+    {
+      "lang": "it",
+      "text": "email per contatti"
+    },
+    {
+      "lang": "it",
+      "text": "viaggiatore"
+    },
+    {
+      "lang": "it",
+      "text": "caffè e codice"
+    },
+    {
+      "lang": "it",
+      "text": "botanica"
+    },
+    {
+      "lang": "it",
+      "text": "riassunto dei miei libri"
+    },
+    {
+      "lang": "it",
+      "text": "sviluppatore a Milano"
+    },
+    {
+      "lang": "it",
+      "text": "gatti e fotografia"
+    },
+    {
+      "lang": "it",
+      "text": "aria fresca di montagna"
+    },
+    {
+      "lang": "it",
+      "text": "storia dell'arte"
+    },
+    {
+      "lang": "it",
+      "text": "pizza e cinema"
+    },
+    {
+      "lang": "it",
+      "text": "ciao a tutti"
+    },
+    {
+      "lang": "ja",
+      "text": "AI研究者です"
+    },
+    {
+      "lang": "ja",
+      "text": "AIの安全性について研究しています"
+    },
+    {
+      "lang": "ja",
+      "text": "機械学習エンジニア"
+    },
+    {
+      "lang": "ja",
+      "text": "あいこ"
+    },
+    {
+      "lang": "ja",
+      "text": "毎日コーヒーを飲んでいます"
+    },
+    {
+      "lang": "ja",
+      "text": "写真と猫が好き"
+    },
+    {
+      "lang": "ja",
+      "text": "東京在住のエンジニア"
+    },
+    {
+      "lang": "ja",
+      "text": "本を読むのが好き"
+    },
+    {
+      "lang": "ja",
+      "text": "山登りと旅行"
+    },
+    {
+      "lang": "ja",
+      "text": "おいしいご飯"
+    },
+    {
+      "lang": "ja",
+      "text": "音楽と映画"
+    },
+    {
+      "lang": "ja",
+      "text": "プログラミング"
+    },
+    {
+      "lang": "ja",
+      "text": "週末のまとめ記事"
+    },
+    {
+      "lang": "ja",
+      "text": "ロボット工学を学んでいます"
+    },
+    {
+      "lang": "ja",
+      "text": "デザインとイラスト"
+    },
+    {
+      "lang": "ja",
+      "text": "よろしくお願いします"
+    },
+    {
+      "lang": "en",
+      "text": "Daily sketches and watercolor paintings."
+    },
+    {
+      "lang": "en",
+      "text": "AI ethics researcher at university."
+    },
+    {
+      "lang": "pt",
+      "text": "Aulas de violão e música brasileira."
+    },
+    {
+      "lang": "es",
+      "text": "Desarrollador backend en Madrid."
+    },
+    {
+      "lang": "fr",
+      "text": "Cinéma, littérature et randonnée."
+    },
+    {
+      "lang": "de",
+      "text": "Fahrradfahren und Fotografie."
+    },
+    {
+      "lang": "it",
+      "text": "Cucina tradizionale e viaggi."
+    },
+    {
+      "lang": "ja",
+      "text": "京都でカメラを持って散歩しています。"
+    },
+    {
+      "lang": "en",
+      "text": "I write about AI policy and governance."
+    },
+    {
+      "lang": "pt",
+      "text": "Desenvolvedor Android e iOS em Curitiba."
+    }
+  ]
+}

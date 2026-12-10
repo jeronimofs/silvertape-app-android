@@ -1,11 +1,66 @@
 {
   "version": 1,
-  "description": "Multilingual AI opt-out patterns (§7.2). Evaluated deterministically on normalized text (NFKC, case-folded, diacritics stripped).",
+  "description": "Multilingual AI opt-out patterns (§7.2). Evaluated deterministically on normalized text (HTML->text, NFKC, strip diacritics, lowercase, strip apostrophes, punctuation->space, collapse whitespace).",
   "patterns": [
-    { "id": "en-no-ai", "lang": "en", "regex": "\\b(no[\\s._-]*a\\.?i\\.?|ai[\\s._-]*free|no[\\s._-]*llms?|no[\\s._-]*gen[\\s._-]*ai|no[\\s._-]*generative[\\s._-]*ai)\\b", "configurable": false },
-    { "id": "en-no-ai-use", "lang": "en", "regex": "\\b(do\\s+not|don'?t)\\s+(use|feed|scrape|train|summarize)\\b.{0,40}\\b(ai|llm|model|posts?)\\b", "configurable": false },
-    { "id": "en-no-summaries", "lang": "en", "regex": "\\b(do\\s+not\\s+summarize|no\\s+summar(y|ies))\\b", "configurable": false },
-    { "id": "en-no-bots", "lang": "en", "regex": "\\b(no\\s+bots|bots\\s+not\\s+welcome)\\b", "configurable": true },
-    { "id": "pt-sem-ia", "lang": "pt", "regex": "\\b(sem\\s+ia|nada\\s+de\\s+ia|proibido\\s+ia|contra\\s+ia|sem\\s+inteligencia\\s+artificial|nao\\s+(use|treine)\\s+ia)\\b", "configurable": false }
+    {
+      "id": "en-no-ai",
+      "lang": "en",
+      "regex": "\\b(noai|no\\s+ai|no\\s+a\\s+i|ai\\s+free|no\\s+llms?|no\\s+genai|no\\s+gen\\s+ai|no\\s+generative\\s+ai|anti\\s+ai|ai\\s+opt\\s+out|opt\\s+out\\s+of\\s+ai)\\b",
+      "configurable": false
+    },
+    {
+      "id": "en-no-ai-use",
+      "lang": "en",
+      "regex": "\\b(do\\s+not|dont|never|please\\s+dont|please\\s+do\\s+not)\\s+(use|feed|scrape|train|ingest|process|include|summarize)\\b.{0,45}\\b(ai|a\\s+i|llm|llms|models?|posts?|content|text)\\b",
+      "configurable": false
+    },
+    {
+      "id": "en-no-summaries",
+      "lang": "en",
+      "regex": "\\b(do\\s+not\\s+summarize|dont\\s+summarize|no\\s+summar(y|ies)|no\\s+ai\\s+summar(y|ies))\\b",
+      "configurable": false
+    },
+    {
+      "id": "en-no-bots",
+      "lang": "en",
+      "regex": "\\b(no\\s+bots|bots\\s+not\\s+welcome|no\\s+automated\\s+processing)\\b",
+      "configurable": true
+    },
+    {
+      "id": "pt-sem-ia",
+      "lang": "pt",
+      "regex": "\\b(semia|sem\\s+ia|sem\\s+i\\s+a|nada\\s+de\\s+ia|nada\\s+de\\s+i\\s+a|proibido\\s+ia|proibido\\s+(usar|utilizar|treinar)\\b.{0,35}\\b(ia|inteligencia\\s+artificial)|contra\\s+ia|sem\\s+inteligencia\\s+artificial|nao\\s+(use|utilize|treine|alimente|resuma)\\b.{0,35}\\b(ia|i\\s+a|inteligencia\\s+artificial|llm|posts?)|nao\\s+resumir|sem\\s+resumos?)\\b",
+      "configurable": false
+    },
+    {
+      "id": "es-sin-ia",
+      "lang": "es",
+      "regex": "\\b(sinia|sin\\s+ia|sin\\s+i\\s+a|nada\\s+de\\s+ia|nada\\s+de\\s+i\\s+a|prohibido\\s+ia|prohibido\\s+(usar|utilizar|entrenar)\\b.{0,35}\\b(ia|inteligencia\\s+artificial)|contra\\s+la\\s+ia|sin\\s+inteligencia\\s+artificial|no\\s+(uses?|utilices?|entrenes?|resumas?)\\b.{0,35}\\b(ia|i\\s+a|inteligencia\\s+artificial|llm|publicaciones)|sin\\s+resumen(es)?)\\b",
+      "configurable": false
+    },
+    {
+      "id": "fr-sans-ia",
+      "lang": "fr",
+      "regex": "\\b(sansia|sans\\s+ia|sans\\s+i\\s+a|pas\\s+dia|pas\\s+d\\s+ia|non\\s+a\\s+lia|non\\s+a\\s+l\\s+ia|contre\\s+lia|contre\\s+l\\s+ia|(sans\\s+|pas\\s+d\\s*)intelligence\\s+artificielle|ne\\s+(pas\\s+)?(utiliser|entrainer|resumer)\\b.{0,35}\\b(ia|lia|i\\s+a|intelligence\\s+artificielle|llm)|ne\\s+pas\\s+resumer|pas\\s+de\\s+resumes?)\\b",
+      "configurable": false
+    },
+    {
+      "id": "de-keine-ki",
+      "lang": "de",
+      "regex": "\\b(keineki|keine\\s+ki|keine\\s+k\\s+i|kein\\s+ki|ohne\\s+ki|(keine|ohne)\\s+kunstliche\\s+intelligenz|kein\\s+ki\\s+training|nicht\\s+fur\\s+ki|(keine|ohne)\\s+zusammenfassung(en)?)\\b",
+      "configurable": false
+    },
+    {
+      "id": "it-niente-ia",
+      "lang": "it",
+      "regex": "\\b(nienteia|niente\\s+ia|senza\\s+ia|senza\\s+i\\s+a|no\\s+ia|no\\s+i\\s+a|vietato\\s+ia|vietato\\s+(usare|utilizzare|addestrare)\\b.{0,35}\\b(ia|intelligenza\\s+artificiale)|contro\\s+ia|senza\\s+intelligenza\\s+artificiale|non\\s+(usare|addestrare|riassumere)\\b.{0,35}\\b(ia|i\\s+a|intelligenza\\s+artificiale|llm)|non\\s+riassumere|niente\\s+riassunti)\\b",
+      "configurable": false
+    },
+    {
+      "id": "ja-no-ai",
+      "lang": "ja",
+      "regex": "(ai\\s*学習\\s*禁止|ai\\s*利用\\s*禁止|ai\\s*使用\\s*禁止|ai\\s*学習\\s*不可|ai\\s*学習\\s*お断り|ai\\s*学習\\s*ng|ai\\s*禁止|ai\\s*不使用|生成\\s*ai\\s*禁止|ai\\s*に\\s*学習\\s*させない|要約\\s*禁止)",
+      "configurable": false
+    }
   ]
 }
