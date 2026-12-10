@@ -7,7 +7,7 @@ Development order: **Android first → iOS** (§0.1 #7).
 | Feature | Spec § | Android | iOS | Notes |
 |---|---|---|---|---|
 | Project skeleton, CI, shared artifacts | §12 | Fase 0 (Done) | Fase 0 (Done) | — |
-| OAuth 2.0 + PKCE + Multi-account | §2, §11 | Pending Fase 1 | Pending Fase 1 | — |
+| OAuth 2.0 + PKCE + Multi-account | §2, §11 | Fase 1 (Done) | Fase 1 (Done) | — |
 | ContentKit (HTML, OptOut, Clustering, ThreadSplitter) | §7, §10 | Pending Fase 2 | Pending Fase 2 | — |
 | Following Red List & Digest Pipeline (Mock) | §7 | Pending Fase 3 | Pending Fase 3 | — |
 | Self-hosted LLM + ModelStore | §6.3, §6.4 | Pending Fase 4 | Pending Fase 4 | — |

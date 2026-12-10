@@ -5,10 +5,70 @@
 
 package br.dev.jeronimo.silvertape.fediverse
 
+sealed class FediverseApiException(
+    val statusCode: Int,
+    override val message: String,
+    val errorCode: String? = null,
+) : Exception(message) {
+    class Unauthorized(message: String) : FediverseApiException(401, message, "unauthorized")
+    class HttpError(statusCode: Int, message: String, errorCode: String? = null) :
+        FediverseApiException(statusCode, message, errorCode)
+}
+
 /**
  * Transport abstraction for fediverse servers (Mastodon REST API v1/v2 primary,
  * ActivityPub C2S optional stretch goal).
+ * All authenticated methods take an explicit [AccountContext] (no global singleton).
  */
 interface FediverseBackend {
     val backendId: String
+
+    suspend fun fetchNodeInfo(host: String): NodeInfo?
+    suspend fun fetchInstanceInfo(host: String): InstanceInfo
+    suspend fun discoverOAuthMetadata(host: String): OAuthServerMetadata
+
+    suspend fun registerApp(
+        host: String,
+        clientName: String,
+        redirectUri: String,
+        scopes: String = "read write follow",
+        website: String? = null,
+    ): OAuthApp
+
+    fun buildAuthorizeUrl(
+        host: String,
+        metadata: OAuthServerMetadata,
+        clientId: String,
+        redirectUri: String,
+        scopes: String,
+        pkce: PkceChallenge,
+    ): String
+
+    suspend fun exchangeCodeForToken(
+        host: String,
+        metadata: OAuthServerMetadata,
+        clientId: String,
+        clientSecret: String,
+        redirectUri: String,
+        code: String,
+        codeVerifier: String?,
+    ): OAuthToken
+
+    suspend fun revokeToken(
+        host: String,
+        metadata: OAuthServerMetadata,
+        clientId: String,
+        clientSecret: String,
+        token: String,
+    )
+
+    suspend fun verifyCredentials(context: AccountContext): Account
+
+    suspend fun fetchFollowing(
+        context: AccountContext,
+        accountId: String = context.accountId,
+        pageUrl: String? = null,
+    ): PagedResult<Account>
+
+    suspend fun resolveWebFinger(handle: String): WebFingerResponse
 }

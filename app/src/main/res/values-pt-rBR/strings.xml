@@ -3,4 +3,13 @@
     <string name="app_name">SilverTape</string>
     <string name="digest_title">Resumo</string>
     <string name="ai_disclosure">Os resumos são gerados no seu dispositivo por uma IA e podem conter erros. Toque em um item para ler as postagens originais.</string>
+    <string name="accounts_switch">Trocar conta</string>
+    <string name="accounts_add">Adicionar conta</string>
+    <string name="accounts_none">Nenhuma conta conectada</string>
+    <string name="accounts_instance_hint">Domínio da instância (ex.: mastodon.social)</string>
+    <string name="accounts_sign_in">Entrar</string>
+    <string name="accounts_cancel">Cancelar</string>
+    <string name="accounts_needs_relogin">Sessão expirada. Entre novamente.</string>
+    <string name="accounts_relogin">Entrar novamente</string>
+    <string name="accounts_remove">Remover conta</string>
 </resources>

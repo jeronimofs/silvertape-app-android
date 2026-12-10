@@ -9,7 +9,8 @@ Every third-party library and model weight used by SilverTape (Android) must use
 | Kotlin Standard Library | 2.0.21 | Apache-2.0 | https://github.com/JetBrains/kotlin |
 | kotlinx.coroutines | 1.9.0 | Apache-2.0 | https://github.com/Kotlin/kotlinx.coroutines |
 | kotlinx.serialization | 1.7.3 | Apache-2.0 | https://github.com/Kotlin/kotlinx.serialization |
-| AndroidX (Core, Activity, Lifecycle, Compose) | Pin in `gradle/libs.versions.toml` | Apache-2.0 | https://developer.android.com/jetpack/androidx |
+| OkHttp | 4.12.0 | Apache-2.0 | https://github.com/square/okhttp |
+| AndroidX (Core, Activity, Browser, Lifecycle, Compose) | Pin in `gradle/libs.versions.toml` | Apache-2.0 | https://developer.android.com/jetpack/androidx |
 
 ## Models
 

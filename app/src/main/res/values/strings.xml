@@ -3,4 +3,13 @@
     <string name="app_name">SilverTape</string>
     <string name="digest_title">Digest</string>
     <string name="ai_disclosure">Summaries are generated on your device by an AI and may contain mistakes. Tap an item to read the original posts.</string>
+    <string name="accounts_switch">Switch account</string>
+    <string name="accounts_add">Add account</string>
+    <string name="accounts_none">No accounts connected</string>
+    <string name="accounts_instance_hint">Instance domain (e.g. mastodon.social)</string>
+    <string name="accounts_sign_in">Sign in</string>
+    <string name="accounts_cancel">Cancel</string>
+    <string name="accounts_needs_relogin">Session expired. Please sign in again.</string>
+    <string name="accounts_relogin">Re-login</string>
+    <string name="accounts_remove">Remove account</string>
 </resources>
