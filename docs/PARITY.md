@@ -9,7 +9,7 @@ Development order: **Android first → iOS** (§0.1 #7).
 | Project skeleton, CI, shared artifacts | §12 | Fase 0 (Done) | Fase 0 (Done) | — |
 | OAuth 2.0 + PKCE + Multi-account | §2, §11 | Fase 1 (Done) | Fase 1 (Done) | — |
 | ContentKit (HTML, OptOut, Clustering, ThreadSplitter) | §7, §10 | Fase 2 (Done) | Fase 2 (Done) | — |
-| Following Red List & Digest Pipeline (Mock) | §7 | Pending Fase 3 | Pending Fase 3 | — |
+| Following Red List & Digest Pipeline (Mock) | §7 | Fase 3 (Done) | Fase 3 (Done) | — |
 | Self-hosted LLM + ModelStore | §6.3, §6.4 | Pending Fase 4 | Pending Fase 4 | — |
 | System LLM Engine (Gemini Nano / Foundation Models) | §6.2 | Pending Fase 5 | Pending Fase 5 | — |
 | Thread View, Interactions, Notifications, Search, Profiles | §5.1 | Pending Fase 6 | Pending Fase 6 | — |

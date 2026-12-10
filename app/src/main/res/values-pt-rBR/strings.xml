@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">SilverTape</string>
     <string name="digest_title">Resumo</string>
+    <string name="following_title">Seguindo</string>
     <string name="ai_disclosure">Os resumos são gerados no seu dispositivo por uma IA e podem conter erros. Toque em um item para ler as postagens originais.</string>
     <string name="accounts_switch">Trocar conta</string>
     <string name="accounts_add">Adicionar conta</string>
@@ -12,4 +13,13 @@
     <string name="accounts_needs_relogin">Sessão expirada. Entre novamente.</string>
     <string name="accounts_relogin">Entrar novamente</string>
     <string name="accounts_remove">Remover conta</string>
+    <string name="digest_catch_up">Atualizar resumo</string>
+    <string name="digest_empty">Nenhum resumo ainda. Toque em Atualizar resumo para resumir postagens recentes.</string>
+    <string name="digest_running">Gerando resumo…</string>
+    <string name="following_filter_all">Todos</string>
+    <string name="following_filter_summarized">Resumidos</string>
+    <string name="following_filter_not_summarized">Não resumidos</string>
+    <string name="following_not_summarized">Não resumido</string>
+    <string name="following_matched_excerpt">Trecho detectado: \"%1$s\"</string>
+    <string name="following_manual_exclude">Excluir do resumo</string>
 </resources>

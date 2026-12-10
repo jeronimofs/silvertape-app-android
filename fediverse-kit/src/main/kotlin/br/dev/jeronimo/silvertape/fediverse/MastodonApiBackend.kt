@@ -189,16 +189,63 @@ class MastodonApiBackend(
     ): PagedResult<Account> {
         val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
         val targetUrl = pageUrl ?: "${baseUrlForHost(normalized)}/api/v1/accounts/$accountId/following?limit=80"
-        return executeWithRateLimit(normalized) {
+        return fetchPaged(normalized, targetUrl, context.accessToken)
+    }
+
+    override suspend fun fetchMutes(
+        context: AccountContext,
+        pageUrl: String?,
+    ): PagedResult<Account> {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        val targetUrl = pageUrl ?: "${baseUrlForHost(normalized)}/api/v1/mutes?limit=80"
+        return fetchPaged(normalized, targetUrl, context.accessToken)
+    }
+
+    override suspend fun fetchBlocks(
+        context: AccountContext,
+        pageUrl: String?,
+    ): PagedResult<Account> {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        val targetUrl = pageUrl ?: "${baseUrlForHost(normalized)}/api/v1/blocks?limit=80"
+        return fetchPaged(normalized, targetUrl, context.accessToken)
+    }
+
+    override suspend fun fetchAccountStatuses(
+        context: AccountContext,
+        accountId: String,
+        minId: String?,
+        excludeReplies: Boolean,
+        excludeReblogs: Boolean,
+        pageUrl: String?,
+    ): PagedResult<Status> {
+        val normalized = InstanceNormalizer.normalizeHost(context.serverHost)
+        val targetUrl = pageUrl ?: "${baseUrlForHost(normalized)}/api/v1/accounts/$accountId/statuses".toHttpUrl().newBuilder()
+            .addQueryParameter("limit", "40")
+            .addQueryParameter("exclude_replies", excludeReplies.toString())
+            .addQueryParameter("exclude_reblogs", excludeReblogs.toString())
+            .apply {
+                if (!minId.isNullOrBlank()) addQueryParameter("min_id", minId)
+            }
+            .build()
+            .toString()
+        return fetchPaged(normalized, targetUrl, context.accessToken)
+    }
+
+    private suspend inline fun <reified T> fetchPaged(
+        host: String,
+        url: String,
+        token: String,
+    ): PagedResult<T> {
+        return executeWithRateLimit(host) {
             Request.Builder()
-                .url(targetUrl)
-                .header("Authorization", "Bearer ${context.accessToken}")
+                .url(url)
+                .header("Authorization", "Bearer $token")
                 .get()
                 .build()
         }.use { response ->
             if (!response.isSuccessful) throw toApiException(response)
             val body = response.body?.string().orEmpty()
-            val items = json.decodeFromString<List<Account>>(body)
+            val items = json.decodeFromString<List<T>>(body)
             val links = LinkHeader.parse(response.header("Link"))
             PagedResult(items = items, links = links)
         }

@@ -70,5 +70,24 @@ interface FediverseBackend {
         pageUrl: String? = null,
     ): PagedResult<Account>
 
+    suspend fun fetchMutes(
+        context: AccountContext,
+        pageUrl: String? = null,
+    ): PagedResult<Account>
+
+    suspend fun fetchBlocks(
+        context: AccountContext,
+        pageUrl: String? = null,
+    ): PagedResult<Account>
+
+    suspend fun fetchAccountStatuses(
+        context: AccountContext,
+        accountId: String,
+        minId: String? = null,
+        excludeReplies: Boolean = true,
+        excludeReblogs: Boolean = true,
+        pageUrl: String? = null,
+    ): PagedResult<Status>
+
     suspend fun resolveWebFinger(handle: String): WebFingerResponse
 }

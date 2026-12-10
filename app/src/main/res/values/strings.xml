@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">SilverTape</string>
     <string name="digest_title">Digest</string>
+    <string name="following_title">Following</string>
     <string name="ai_disclosure">Summaries are generated on your device by an AI and may contain mistakes. Tap an item to read the original posts.</string>
     <string name="accounts_switch">Switch account</string>
     <string name="accounts_add">Add account</string>
@@ -12,4 +13,13 @@
     <string name="accounts_needs_relogin">Session expired. Please sign in again.</string>
     <string name="accounts_relogin">Re-login</string>
     <string name="accounts_remove">Remove account</string>
+    <string name="digest_catch_up">Catch me up</string>
+    <string name="digest_empty">No digests yet. Tap Catch me up to summarize recent posts.</string>
+    <string name="digest_running">Generating digest…</string>
+    <string name="following_filter_all">All</string>
+    <string name="following_filter_summarized">Summarized</string>
+    <string name="following_filter_not_summarized">Not summarized</string>
+    <string name="following_not_summarized">Not summarized</string>
+    <string name="following_matched_excerpt">Matched: \"%1$s\"</string>
+    <string name="following_manual_exclude">Exclude from digest</string>
 </resources>

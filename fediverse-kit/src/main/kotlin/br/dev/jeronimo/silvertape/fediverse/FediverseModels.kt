@@ -143,6 +143,59 @@ data class AccountField(
 )
 
 @Serializable
+data class MediaAttachment(
+    val id: String = "",
+    val type: String = "unknown",
+    val url: String? = null,
+    @SerialName("preview_url") val previewUrl: String? = null,
+    val description: String? = null,
+)
+
+@Serializable
+data class PollOption(
+    val title: String = "",
+    @SerialName("votes_count") val votesCount: Int? = null,
+)
+
+@Serializable
+data class Poll(
+    val id: String = "",
+    val expired: Boolean = false,
+    val multiple: Boolean = false,
+    @SerialName("votes_count") val votesCount: Int = 0,
+    val options: List<PollOption> = emptyList(),
+)
+
+@Serializable
+data class FilterSummary(
+    val id: String = "",
+    val title: String = "",
+    @SerialName("filter_action") val filterAction: String = "warn",
+)
+
+@Serializable
+data class FilterResult(
+    val filter: FilterSummary = FilterSummary(),
+)
+
+@Serializable
+data class Status(
+    val id: String,
+    val uri: String = "",
+    @SerialName("created_at") val createdAt: String = "",
+    val content: String = "",
+    @SerialName("spoiler_text") val spoilerText: String = "",
+    val sensitive: Boolean = false,
+    val visibility: String = "public",
+    @SerialName("in_reply_to_id") val inReplyToId: String? = null,
+    val account: Account? = null,
+    val reblog: Status? = null,
+    @SerialName("media_attachments") val mediaAttachments: List<MediaAttachment> = emptyList(),
+    val poll: Poll? = null,
+    val filtered: List<FilterResult> = emptyList(),
+)
+
+@Serializable
 data class WebFingerResponse(
     val subject: String = "",
     val links: List<WebFingerLink> = emptyList(),
